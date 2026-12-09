@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projects | Sajila Rafi</title>
+  <meta name="description"
+    content="Featured AI, Machine Learning, Computer Vision, NLP and RAG projects by Sajila Rafi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <canvas id="particle-background" aria-hidden="true"></canvas>
+  <div class="progress" id="bar"></div>
+
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="index.html">SR.</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a class="active" href="projects.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="skills.html">Skills</a>
+        </nav>
+        <button type="button" class="search-trigger" id="searchBtn" aria-label="Search portfolio">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>Search</span>
+        </button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a class="active" href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="skills.html">Skills</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">Portfolio</p>
+        <h1>Projects</h1>
+        <p>Final year project first, then the work I am most proud of.</p>
+      </div>
+    </div>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="grid featured-list">
+          <div class="card proj-card feature" id="factfusion">
+            <div class="card-media">
+              <div class="slider" data-slider tabindex="0" aria-roledescription="carousel"
+                aria-label="FactFusion screenshots">
+                <div class="slider-frame">
+                  <div class="slider-track">
+                    <div class="slide" data-file="factfusion home.png"><img src="factfusion%20home.png"
+                        alt="FactFusion screenshot 1" onerror="this.parentNode.classList.add('empty');this.remove()">
+                    </div>
+                    <div class="slide" data-file="factfusion1.png"><img src="factfusion1.png"
+                        alt="FactFusion screenshot 2" onerror="this.parentNode.classList.add('empty');this.remove()">
+                    </div>
+                    <div class="slide" data-file="factfusion2.png"><img src="factfusion2.png"
+                        alt="FactFusion screenshot 3" onerror="this.parentNode.classList.add('empty');this.remove()">
+                    </div>
+                    <div class="slide" data-file="factfusion3.png"><img src="factfusion3.png"
+                        alt="FactFusion screenshot 4" onerror="this.parentNode.classList.add('empty');this.remove()">
+                    </div>
+                    <div class="slide" data-file="factfusion4.png"><img src="factfusion4.png"
+                        alt="FactFusion screenshot 5" onerror="this.parentNode.classList.add('empty');this.remove()">
+                    </div>
+                  </div>
+                  <div class="zone-edge left" aria-hidden="true"><span class="zone-arrow">&#8249;</span></div>
+                  <div class="zone-edge right" aria-hidden="true"><span class="zone-arrow">&#8250;</span></div>
+                </div>
+                <div class="slider-nav">
+                  <button type="button" class="slider-btn prev" aria-label="Previous screenshot"
+                    disabled>&#8249;</button>
+                  <div class="slider-dots" role="tablist" aria-label="FactFusion slides">
+                    <button type="button" class="slider-dot active" role="tab" aria-selected="true"
+                      aria-label="Go to slide 1"></button>
+                    <button type="button" class="slider-dot" role="tab" aria-selected="false"
+                      aria-label="Go to slide 2"></button>
+                    <button type="button" class="slider-dot" role="tab" aria-selected="false"
+                      aria-label="Go to slide 3"></button>
+                    <button type="button" class="slider-dot" role="tab" aria-selected="false"
+                      aria-label="Go to slide 4"></button>
+                    <button type="button" class="slider-dot" role="tab" aria-selected="false"
+                      aria-label="Go to slide 5"></button>
+                  </div>
+                  <button type="button" class="slider-btn next" aria-label="Next screenshot">&#8250;</button>
+                </div>
+                <p class="slider-hint">Move the cursor to the left or right edge to change the picture</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="date" style="margin:0 0 8px">Final Year Project</p>
+              <h3>FactFusion: Multimodal Misinformation Detection</h3>
+              <p class="muted">Checks images and text together in real time using three deep learning models. Each
+                result comes with an explanation using SHAP and Grad-CAM.</p>
+              <div class="metrics">
+                <div><b data-count="90.27" data-dec="2" data-suf="%">90.27%</b><span>RoBERTa text classification</span>
+                </div>
+                <div><b data-count="92" data-pre="" data-suf="%">92%</b><span>EfficientNet-B3 disaster detection</span>
+                </div>
+                <div><b data-count="80.47" data-dec="2" data-suf="%">80.47%</b><span>EfficientNet-B3 tampering
+                    check</span></div>
+              </div>
+              <p class="verdicts">Verdicts: Credible, Misinformation, High Risk, Suspicious or Not Relevant. Flask
+                backend, React.js frontend, MongoDB for users, predictions and logs.</p>
+              <div class="tags"><span class="tag">RoBERTa</span><span class="tag">EfficientNet-B3</span><span
+                  class="tag">PyTorch</span><span class="tag">SHAP</span><span class="tag">Grad-CAM</span><span
+                  class="tag">Flask</span><span class="tag">React.js</span><span class="tag">MongoDB</span></div>
+              <div class="card-actions"><a class="code-btn"
+                  href="https://github.com/sajilarafi850-bit/FactFusion-Misinformation-Detection-Using-Multimodal"
+                  target="_blank" rel="noopener">View code ↗</a></div>
+            </div>
+          </div>
+
+          <div class="card proj-card" id="rag">
+            <div class="card-media">
+              <div class="slider" data-slider tabindex="0" aria-roledescription="carousel"
+                aria-label="AI Research Assistant screenshots">
+                <div class="slider-frame">
+                  <div class="slider-track">
+                    <div class="slide" data-file="rag1.jpg"><img src="rag1.jpg" alt="AI Research Assistant screenshot 1"
+                        onerror="this.parentNode.classList.add('empty');this.remove()"></div>
+                    <div class="slide" data-file="rag2.jpg"><img src="rag2.jpg" alt="AI Research Assistant screenshot 2"
+                        onerror="this.parentNode.classList.add('empty');this.remove()"></div>
+                    <div class="slide" data-file="rag3.jpg"><img src="rag3.jpg" alt="AI Research Assistant screenshot 3"
+                        onerror="this.parentNode.classList.add('empty');this.remove()"></div>
+                  </div>
+                  <div class="zone-edge left" aria-hidden="true"><span class="zone-arrow">&#8249;</span></div>
+                  <div class="zone-edge right" aria-hidden="true"><span class="zone-arrow">&#8250;</span></div>
+                </div>
+                <div class="slider-nav">
+                  <button type="button" class="slider-btn prev" aria-label="Previous screenshot"
+                    disabled>&#8249;</button>
+                  <div class="slider-dots" role="tablist" aria-label="AI Research Assistant slides">
+                    <button type="button" class="slider-dot active" role="tab" aria-selected="true"
+                      aria-label="Go to slide 1"></button>
+                    <button type="button" class="slider-dot" role="tab" aria-selected="false"
+                      aria-label="Go to slide 2"></button>
+                    <button type="button" class="slider-dot" role="tab" aria-selected="false"
+                      aria-label="Go to slide 3"></button>
+                  </div>
+                  <button type="button" class="slider-btn next" aria-label="Next screenshot">&#8250;</button>
+                </div>
+                <p class="slider-hint">Move the cursor to the left or right edge to change the picture</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>AI Research Assistant (RAG)</h3>
+              <p class="muted">Ask questions about AI/ML research papers and get answers with the exact paper and page
+                number. Tested on an 18-question benchmark with 72% answer accuracy. Deployed on Streamlit Community
+                Cloud.</p>
+              <div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span
+                  class="tag">Groq API</span><span class="tag">Sentence-Transformers</span><span
+                  class="tag">Streamlit</span></div>
+              <div class="card-actions"><a class="code-btn"
+                  href="https://github.com/sajilarafi850-bit/ai-research-assistant-2" target="_blank"
+                  rel="noopener">View code ↗</a></div>
+            </div>
+          </div>
+
+          <div class="card proj-card" id="brain-tumor">
+            <div class="card-media">
+              <div class="flow-panel" aria-label="Brain Tumor Detection pipeline">
+                <div class="flow-step"><span class="flow-badge">OpenCV</span><span class="flow-label">Clean &amp;
+                    enhance medical images</span></div>
+                <div class="flow-arrow" aria-hidden="true">&#8595;</div>
+                <div class="flow-step"><span class="flow-badge">YOLO11</span><span class="flow-label">Find tumor
+                    location</span></div>
+                <div class="flow-arrow" aria-hidden="true">&#8595;</div>
+                <div class="flow-step"><span class="flow-badge">SAM2</span><span class="flow-label">Segment tumor
+                    precisely</span></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>Brain Tumor Detection</h3>
+              <p class="muted">YOLO11 finds the tumor location and SAM2 segments it precisely. OpenCV cleans and
+                enhances the medical images first.</p>
+              <div class="tags"><span class="tag">YOLO11</span><span class="tag">SAM2</span><span
+                  class="tag">OpenCV</span><span class="tag">Python</span></div>
+              <div class="card-actions"><a class="code-btn"
+                  href="https://github.com/sajilarafi850-bit/Brain-Tumor-Detection-using-YOLO11-and-SAM" target="_blank"
+                  rel="noopener">View code ↗</a></div>
+            </div>
+          </div>
+
+          <div class="card proj-card" id="license-plate">
+            <div class="card-media">
+              <div class="flow-panel" aria-label="License Plate Detection pipeline">
+                <div class="flow-step"><span class="flow-badge">OpenCV</span><span class="flow-label">Real-time traffic
+                    input</span></div>
+                <div class="flow-arrow" aria-hidden="true">&#8595;</div>
+                <div class="flow-step"><span class="flow-badge">YOLOv8</span><span class="flow-label">Detect license
+                    plates</span></div>
+                <div class="flow-arrow" aria-hidden="true">&#8595;</div>
+                <div class="flow-step"><span class="flow-badge">Metrics</span><span class="flow-label">Check mAP &amp;
+                    loss</span></div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>License Plate Detection</h3>
+              <p class="muted">YOLOv8 fine-tuned on a 10,000-image Ukrainian license plate dataset, made for real-time
+                use in traffic monitoring. Checked with mAP and loss metrics.</p>
+              <div class="tags"><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span
+                  class="tag">Python</span><span class="tag">Google Colab</span></div>
+              <div class="card-actions"><a class="code-btn"
+                  href="https://github.com/sajilarafi850-bit/License-Plate-Detection-using-YOLOv8" target="_blank"
+                  rel="noopener">View code ↗</a></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="more" id="more-projects">More projects</h3>
+        <div class="grid small">
+          <div class="card proj-card">
+            <div class="card-body">
+              <h4>Handwriting Recognition</h4>
+              <p>Compared CNN, RNN, LSTM, MLP and SLP models for handwritten character recognition.</p>
+            </div>
+          </div>
+          <div class="card proj-card">
+            <div class="card-body">
+              <h4>Eye Disease Detection</h4>
+              <p>Machine learning models that detect eye diseases from retinal images.</p>
+            </div>
+          </div>
+          <div class="card proj-card">
+            <div class="card-body">
+              <h4>Social Networking Database</h4>
+              <p>MySQL database with ER diagrams, normalized tables and optimized queries.</p>
+            </div>
+          </div>
+          <div class="card proj-card">
+            <div class="card-body">
+              <h4>College Network Design</h4>
+              <p>Full college network in Cisco Packet Tracer with routers, switches and VLANs.</p>
+            </div>
+          </div>
+        </div>
+        <p style="margin-top:28px"><a class="btn ghost" href="https://github.com/sajilarafi850-bit" target="_blank"
+            rel="noopener">See all code on GitHub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <span>© 2026 Sajila Rafi. All rights reserved.</span>
+      <div class="foot-socials">
+        <a href="https://github.com/sajilarafi850-bit" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://linkedin.com/in/sajila-rafi-a66336332" target="_blank" rel="noopener"
+          aria-label="LinkedIn">LinkedIn</a>
+        <a href="mailto:sajila.rafi850@gmail.com" aria-label="Email">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search portfolio">
+    <div class="search-box">
+      <div class="search-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search projects, skills, experience, pages..."
+          autocomplete="off">
+        <button type="button" class="search-esc" id="searchEsc">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

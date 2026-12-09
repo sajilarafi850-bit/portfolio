@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About | Sajila Rafi</title>
+  <meta name="description"
+    content="About Sajila Rafi — BS Artificial Intelligence graduate from SZABIST Islamabad. Education, certificates, and contact details.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,600&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <canvas id="particle-background" aria-hidden="true"></canvas>
+  <div class="progress" id="bar"></div>
+
+  <header class="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="index.html">SR.</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a class="active" href="about.html">About</a>
+          <a href="projects.html">Projects</a>
+          <a href="experience.html">Experience</a>
+          <a href="skills.html">Skills</a>
+        </nav>
+        <button type="button" class="search-trigger" id="searchBtn" aria-label="Search portfolio">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>Search</span>
+        </button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="skills.html">Skills</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap">
+        <div class="about-centered">
+          <div class="orbit" style="width:min(100%,260px);margin:0 auto 28px" aria-hidden="false">
+            <div class="ring r2"></div>
+            <div class="ring r1"></div>
+            <div class="photo">SR<img src="profile.png" alt="Sajila Rafi profile picture"
+                onerror="this.style.display='none'"></div>
+          </div>
+          <span class="hello"><span class="avail-dot" aria-hidden="true"></span>Open to ML / NLP roles</span>
+          <h1 style="font-size:clamp(2.1rem,5vw,3.3rem);font-weight:700;margin-bottom:14px">Hey, I’m Sajila Rafi</h1>
+          <p class="muted" style="margin:0 auto 14px;font-size:1.08rem;max-width:660px">BS AI graduate from SZABIST
+            Islamabad. I build NLP, Computer Vision and RAG systems with Python and PyTorch, with two ML internships
+            behind me.</p>
+          <p class="muted" style="margin:0 auto 24px;max-width:660px">From multimodal misinformation detection
+            (FactFusion) and citation-grounded RAG assistants to medical tumor segmentation with YOLO11 and SAM2, I
+            enjoy turning deep learning models into clean, verifiable applications.</p>
+          <div class="cta" style="justify-content:center">
+            <a class="btn primary" href="mailto:sajila.rafi850@gmail.com">Email me</a>
+            <a class="btn ghost" href="https://linkedin.com/in/sajila-rafi-a66336332" target="_blank"
+              rel="noopener">LinkedIn</a>
+            <a class="btn ghost" href="https://github.com/sajilarafi850-bit" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <a class="stat-tile" href="experience.html">
+            <span class="stat-corner" aria-hidden="true">↗</span>
+            <span class="stat-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+              </svg>
+            </span>
+            <div><b data-count="2">2</b><span>ML Internships</span></div>
+          </a>
+          <a class="stat-tile" href="projects.html">
+            <span class="stat-corner" aria-hidden="true">↗</span>
+            <span class="stat-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+                <path d="m3 12 9 5 9-5" />
+                <path d="m3 17 9 5 9-5" />
+              </svg>
+            </span>
+            <div><b data-count="8">8</b><span>Projects</span></div>
+          </a>
+
+          <a class="stat-tile" href="https://github.com/sajilarafi850-bit" target="_blank" rel="noopener">
+            <span class="stat-corner" aria-hidden="true">↗</span>
+            <span class="stat-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+              </svg>
+            </span>
+            <div><b>GitHub</b><span>Source code</span></div>
+          </a>
+          <a class="stat-tile" href="https://linkedin.com/in/sajila-rafi-a66336332" target="_blank" rel="noopener">
+            <span class="stat-corner" aria-hidden="true">↗</span>
+            <span class="stat-ico" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9Z" />
+              </svg>
+            </span>
+            <div><b>LinkedIn</b><span>Profile</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="what-i-do" class="band-alt">
+      <div class="wrap">
+        <p class="eyebrow">What I do</p>
+        <h2>Where I focus</h2>
+        <p class="sub">Three areas I build in, backed by real projects.</p>
+        <div class="wid-grid">
+          <div class="card wid-card">
+            <div class="wid-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <h3>Computer Vision</h3>
+            <p class="muted">Detecting and segmenting objects in medical and traffic images.</p>
+            <div class="tags"><span class="tag">YOLO11</span><span class="tag">SAM2</span><span
+                class="tag">OpenCV</span></div>
+            <a class="wid-link" href="projects.html#brain-tumor">Brain Tumor Detection &rarr;</a>
+          </div>
+          <div class="card wid-card">
+            <div class="wid-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3>NLP &amp; RAG</h3>
+            <p class="muted">Question-answering over research papers with cited, grounded answers.</p>
+            <div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span
+                class="tag">Hugging Face</span></div>
+            <a class="wid-link" href="projects.html#rag">AI Research Assistant &rarr;</a>
+          </div>
+          <div class="card wid-card">
+            <div class="wid-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+                <path d="m3 12 9 5 9-5" />
+                <path d="m3 17 9 5 9-5" />
+              </svg>
+            </div>
+            <h3>Multimodal AI</h3>
+            <p class="muted">Checking images and text together to detect misinformation.</p>
+            <div class="tags"><span class="tag">RoBERTa</span><span class="tag">EfficientNet-B3</span><span
+                class="tag">SHAP</span></div>
+            <a class="wid-link" href="projects.html#factfusion">FactFusion (FYP) &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <span>© 2026 Sajila Rafi. All rights reserved.</span>
+      <div class="foot-socials">
+        <a href="https://github.com/sajilarafi850-bit" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <a href="https://linkedin.com/in/sajila-rafi-a66336332" target="_blank" rel="noopener"
+          aria-label="LinkedIn">LinkedIn</a>
+        <a href="mailto:sajila.rafi850@gmail.com" aria-label="Email">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-modal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search portfolio">
+    <div class="search-box">
+      <div class="search-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search projects, skills, experience, pages..."
+          autocomplete="off">
+        <button type="button" class="search-esc" id="searchEsc">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
