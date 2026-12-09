@@ -109,10 +109,55 @@ h3.more{margin:44px 0 16px;font-size:1.1rem}
 .contact{text-align:center;border:1px solid var(--line);border-radius:28px;padding:56px 24px;background:radial-gradient(500px 240px at 50% 0,rgba(139,92,246,.35),transparent 70%),var(--bg2)}
 .contact p{max-width:46ch;margin:12px auto 28px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:36px 20px 28px}
-@media(prefers-reduced-motion:reduce){.ring{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+.shot.empty{display:grid;align-content:center;justify-items:center;gap:4px;text-align:center;border:2px dashed var(--line);background:rgba(139,92,246,.06);color:var(--muted);font-size:.9rem}
+.shot.empty::before{content:"+ Add project screenshot";color:var(--lilac);font-weight:700}
+.shot.empty::after{content:attr(data-file);font-size:.8rem;opacity:.8}
+.gal{display:grid;gap:10px;margin:18px 0 6px}
+.gal.g5{grid-template-columns:repeat(5,1fr)}
+.gal.g3{grid-template-columns:repeat(3,1fr)}
+.thumb{display:block;position:relative;width:100%;padding:0;font:inherit;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);cursor:zoom-in}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.thumb:hover img{transform:scale(1.08)}
+.thumb.empty{cursor:default;display:grid;place-items:center;align-content:center;gap:2px;text-align:center;border:2px dashed var(--line);background:rgba(139,92,246,.06);color:var(--muted);font-size:.7rem;padding:6px}
+.thumb.empty::before{content:"+ Add";color:var(--lilac);font-weight:700;font-size:.85rem}
+.thumb.empty::after{content:attr(data-file);word-break:break-all;opacity:.8}
+@media(max-width:760px){.gal.g5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){.gal.g5{grid-template-columns:repeat(2,1fr)}}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,3,16,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 0 60px rgba(139,92,246,.5)}
+.repo{display:inline-flex;align-items:center;gap:6px;margin-top:18px;color:var(--lilac);font-weight:700;font-size:.95rem;border-bottom:1px solid transparent;transition:.2s}
+.repo:hover{border-color:var(--lilac)}
+.small .repo{margin-top:12px}
+/* motion */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--violet),#e879f9);z-index:30}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.3;pointer-events:none;animation:float 18s ease-in-out infinite}
+.blob.b1{width:380px;height:380px;background:#6d28d9;top:10%;left:-120px}
+.blob.b2{width:320px;height:320px;background:#c026d3;bottom:5%;right:-100px;animation-delay:-9s}
+@keyframes float{50%{transform:translate(40px,-50px) scale(1.12)}}
+.hero h1 span{background:linear-gradient(90deg,#a78bfa,#e879f9,#a78bfa);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.role{font:500 1.2rem var(--head);margin:14px 0 0;color:var(--muted)}
+.typed{color:var(--lilac)}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--lilac);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.photo{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.links a.active{color:#fff;background:rgba(139,92,246,.25)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.22),transparent 70%)}
+.card:hover::after{opacity:1}
+.card:hover,.js .reveal.in.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(139,92,246,.6)}
+.shot img{transition:transform .6s ease}
+.card:hover .shot img{transform:scale(1.06)}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease,border-color .2s,box-shadow .3s;transition-delay:var(--d,0s),var(--d,0s),0s,0s}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.ring,.blob,.photo,.caret,.hero h1 span{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="progress" id="bar"></div>
+<div class="lb" id="lb"><img alt=""></div>
+<div class="blob b1"></div><div class="blob b2"></div>
 
 <nav><div class="wrap">
   <a class="logo" href="#home">SR</a>
@@ -126,6 +171,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:36px 20px 28
   <div>
     <span class="hello">AI &amp; Machine Learning</span>
     <h1>Hi, I’m <span>Sajila Rafi</span></h1>
+    <p class="role">I build <span class="typed" id="typed">Computer Vision systems</span><span class="caret"></span></p>
     <p class="lead">BS Artificial Intelligence graduate from SZABIST Islamabad. I build Computer Vision, NLP and RAG systems with Python and PyTorch, and I have completed two Machine Learning internships.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:sajila.rafi850@gmail.com">Email me</a>
@@ -133,9 +179,9 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:36px 20px 28
       <a class="btn ghost" href="https://github.com/sajilarafi850-bit" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div class="stats">
-      <div><b>2</b><span>Internships</span></div>
-      <div><b>8</b><span>Projects</span></div>
-      <div><b>2</b><span>Certificates</span></div>
+      <div><b data-count="2">2</b><span>Internships</span></div>
+      <div><b data-count="8">8</b><span>Projects</span></div>
+      <div><b data-count="2">2</b><span>Certificates</span></div>
     </div>
   </div>
   <div class="orbit" aria-hidden="false">
@@ -176,35 +222,50 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:36px 20px 28
       <p class="date" style="margin:0 0 8px">Final Year Project</p>
       <h3>FactFusion: Multimodal Misinformation Detection</h3>
       <p class="muted">Checks images and text together in real time using three deep learning models. Each result comes with an explanation using SHAP and Grad-CAM.</p>
-      <div class="shot" style="margin-top:20px"><img src="images/factfusion.png" alt="FactFusion screenshot" onerror="this.parentNode.style.display='none'"></div>
+      <div class="gal g5">
+        <button class="thumb" data-file="factfusion home.png" aria-label="Open FactFusion screenshot 1"><img src="factfusion%20home.png" alt="FactFusion screenshot 1" onerror="this.parentNode.classList.add('empty');this.remove()"></button>
+        <button class="thumb" data-file="factfusion1.png" aria-label="Open FactFusion screenshot 2"><img src="factfusion1.png" alt="FactFusion screenshot 2" onerror="this.parentNode.classList.add('empty');this.remove()"></button>
+        <button class="thumb" data-file="factfusion2.png" aria-label="Open FactFusion screenshot 3"><img src="factfusion2.png" alt="FactFusion screenshot 3" onerror="this.parentNode.classList.add('empty');this.remove()"></button>
+        <button class="thumb" data-file="factfusion3.png" aria-label="Open FactFusion screenshot 4"><img src="factfusion3.png" alt="FactFusion screenshot 4" onerror="this.parentNode.classList.add('empty');this.remove()"></button>
+        <button class="thumb" data-file="factfusion4.png" aria-label="Open FactFusion screenshot 5"><img src="factfusion4.png" alt="FactFusion screenshot 5" onerror="this.parentNode.classList.add('empty');this.remove()"></button>
+      </div>
       <div class="metrics">
-        <div><b>90.27%</b><span>RoBERTa text classification</span></div>
-        <div><b>~92%</b><span>EfficientNet-B3 disaster detection</span></div>
-        <div><b>80.47%</b><span>EfficientNet-B3 tampering check</span></div>
+        <div><b data-count="90.27" data-dec="2" data-suf="%">90.27%</b><span>RoBERTa text classification</span></div>
+        <div><b data-count="92" data-pre="~" data-suf="%">92%</b><span>EfficientNet-B3 disaster detection</span></div>
+        <div><b data-count="80.47" data-dec="2" data-suf="%">80.47%</b><span>EfficientNet-B3 tampering check</span></div>
       </div>
       <p class="verdicts">Verdicts: Credible, Misinformation, High Risk, Suspicious or Not Relevant. Flask backend, React.js frontend, MongoDB for users, predictions and logs.</p>
       <div class="tags"><span class="tag">RoBERTa</span><span class="tag">EfficientNet-B3</span><span class="tag">PyTorch</span><span class="tag">SHAP</span><span class="tag">Grad-CAM</span><span class="tag">Flask</span><span class="tag">React.js</span><span class="tag">MongoDB</span></div>
+      <a class="repo" href="https://github.com/sajilarafi850-bit/FactFusion-Misinformation-Detection-Using-Multimodal" target="_blank" rel="noopener">View code ↗</a>
     </div>
 
     <div class="card">
-      <div class="shot"><img src="images/rag.png" alt="AI Research Assistant screenshot" onerror="this.parentNode.style.display='none'"></div>
+      
       <h3>AI Research Assistant (RAG)</h3>
       <p class="muted">Ask questions about AI/ML research papers and get answers with the exact paper and page number. Tested on an 18-question benchmark with 72% answer accuracy. Deployed on Streamlit Community Cloud.</p>
+      <div class="gal g3">
+        <button class="thumb" data-file="rag1.jpg" aria-label="Open RAG screenshot 1"><img src="rag1.jpg" alt="AI Research Assistant screenshot 1" onerror="this.parentNode.classList.add('empty');this.remove()"></button>
+        <button class="thumb" data-file="rag2.jpg" aria-label="Open RAG screenshot 2"><img src="rag2.jpg" alt="AI Research Assistant screenshot 2" onerror="this.parentNode.classList.add('empty');this.remove()"></button>
+        <button class="thumb" data-file="rag3.jpg" aria-label="Open RAG screenshot 3"><img src="rag3.jpg" alt="AI Research Assistant screenshot 3" onerror="this.parentNode.classList.add('empty');this.remove()"></button>
+      </div>
       <div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">Groq API</span><span class="tag">Sentence-Transformers</span><span class="tag">Streamlit</span></div>
+      <a class="repo" href="https://github.com/sajilarafi850-bit/ai-research-assistant-2" target="_blank" rel="noopener">View code ↗</a>
     </div>
 
     <div class="card">
-      <div class="shot"><img src="images/brain-tumor.png" alt="Brain Tumor Detection result" onerror="this.parentNode.style.display='none'"></div>
+      
       <h3>Brain Tumor Detection</h3>
       <p class="muted">YOLO11 finds the tumor location and SAM2 segments it precisely. OpenCV cleans and enhances the medical images first.</p>
       <div class="tags"><span class="tag">YOLO11</span><span class="tag">SAM2</span><span class="tag">OpenCV</span><span class="tag">Python</span></div>
+      <a class="repo" href="https://github.com/sajilarafi850-bit/Brain-Tumor-Detection-using-YOLO11-and-SAM" target="_blank" rel="noopener">View code ↗</a>
     </div>
 
     <div class="card" style="grid-column:1/-1">
-      <div class="shot"><img src="images/license-plate.png" alt="License Plate Detection result" onerror="this.parentNode.style.display='none'"></div>
+      
       <h3>License Plate Detection</h3>
       <p class="muted">YOLOv8 fine-tuned on a 10,000-image Ukrainian license plate dataset, made for real-time use in traffic monitoring. Checked with mAP and loss metrics.</p>
       <div class="tags"><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">Python</span><span class="tag">Google Colab</span></div>
+      <a class="repo" href="https://github.com/sajilarafi850-bit/License-Plate-Detection-using-YOLOv8" target="_blank" rel="noopener">View code ↗</a>
     </div>
   </div>
 
@@ -231,7 +292,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:36px 20px 28
 
 <section id="education"><div class="wrap">
   <h2>Education &amp; certificates</h2>
-  <p class="sub">&nbsp;</p>
+  <p class="sub">My degree and internship certificates.</p>
   <div class="card" style="margin-bottom:20px">
     <div class="row"><h3>Bachelor of Science in Artificial Intelligence (BSAI)</h3><span class="date">Sep 2022 – Jun 2026</span></div>
     <p class="muted" style="margin:8px 0 0">SZABIST Islamabad</p>
@@ -253,5 +314,39 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:36px 20px 28
 </main>
 
 <footer>© 2026 Sajila Rafi. All rights reserved.</footer>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+var bar=document.getElementById('bar');
+function prog(){var h=root.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'}
+addEventListener('scroll',prog,{passive:true});prog();
+/* lightbox */
+var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.thumb').forEach(function(b){b.addEventListener('click',function(){var im=b.querySelector('img');if(!im)return;lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('open')})});
+lb.addEventListener('click',function(){lb.classList.remove('open')});
+addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
+/* typing */
+var words=['Computer Vision systems','NLP applications','RAG assistants','multimodal AI'],tEl=document.getElementById('typed');
+if(!rm){var w=0,c=0,del=false;(function tick(){var s=words[w];c+=del?-1:1;tEl.textContent=s.slice(0,c);var d=del?35:75;if(!del&&c===s.length){del=true;d=1400}else if(del&&c===0){del=false;w=(w+1)%words.length;d=300}setTimeout(tick,d)})()}
+/* card spotlight */
+document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+/* active menu */
+var links=[].slice.call(document.querySelectorAll('.links a'));
+if('IntersectionObserver' in window){
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('header[id],section[id]').forEach(function(s){so.observe(s)});
+if(!rm){
+/* counters */
+var cs=document.querySelectorAll('[data-count]');
+cs.forEach(function(el){el.textContent=(el.dataset.pre||'')+(0).toFixed(+(el.dataset.dec||0))+(el.dataset.suf||'')});
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,to=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),t0=performance.now();co.unobserve(el);(function step(t){var p=Math.min((t-t0)/1400,1),k=1-Math.pow(1-p,3);el.textContent=(el.dataset.pre||'')+(to*k).toFixed(dec)+(el.dataset.suf||'');if(p<1)requestAnimationFrame(step)})(t0)})},{threshold:.6});
+cs.forEach(function(el){co.observe(el)});
+/* reveal on scroll */
+root.classList.add('js');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);setTimeout(function(){el.style.setProperty('--d','0s')},1600)})},{threshold:.12});
+document.querySelectorAll('.hello,.hero h1,.role,.lead,.cta,.stats,.orbit,section h2,.sub,.card,.contact,h3.more').forEach(function(el){el.classList.add('reveal');var i=[].indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',(Math.min(i,6)*.09)+'s');io.observe(el)});
+}}
+})();
+</script>
 </body>
 </html>
